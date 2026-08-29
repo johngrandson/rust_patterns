@@ -1,3 +1,5 @@
+use std::fmt;
+
 #[derive(Debug)]
 enum BurgerComponent {
     BottomBun,
@@ -6,6 +8,19 @@ enum BurgerComponent {
     Cheese,
     Lettuce,
     TopBun,
+}
+
+impl BurgerComponent {
+    fn art(&self) -> &'static str {
+        match self {
+            BurgerComponent::TopBun => "(~~~~~~~~~)",
+            BurgerComponent::Lettuce => r"\/\/\/\/\/\",
+            BurgerComponent::Cheese => "[=========]",
+            BurgerComponent::Tomato => "(---------)",
+            BurgerComponent::Patty => "|#########|",
+            BurgerComponent::BottomBun => "(_________)",
+        }
+    }
 }
 
 // The builder accumulates parts; `build` consumes it and yields the product.
@@ -39,6 +54,16 @@ impl BurgerBuilder {
     }
 }
 
+impl fmt::Display for Burger {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        // Components stack bottom-up; draw them top-down.
+        for component in self.components.iter().rev() {
+            writeln!(f, "{}", component.art())?;
+        }
+        Ok(())
+    }
+}
+
 // Example usage
 pub fn run() {
     let burger = BurgerBuilder::new()
@@ -49,6 +74,7 @@ pub fn run() {
         .build();
 
     println!("Burger built: {:?}", burger.components);
+    print!("{burger}");
 
     // The product is final:
     // burger.add(BurgerComponent::Cheese); // error: no method `add` on `Burger`

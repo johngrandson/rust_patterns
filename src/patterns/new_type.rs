@@ -18,7 +18,11 @@ struct MetresPerSecond(i64);
 // Newtypes can enforce invariants at construction.
 impl Seconds {
     fn new(value: i64) -> Option<Seconds> {
-        if value > 0 { Some(Seconds(value)) } else { None }
+        if value > 0 {
+            Some(Seconds(value))
+        } else {
+            None
+        }
     }
 }
 
