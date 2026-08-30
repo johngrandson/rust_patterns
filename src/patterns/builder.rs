@@ -13,12 +13,12 @@ enum BurgerComponent {
 impl BurgerComponent {
     fn art(&self) -> &'static str {
         match self {
-            BurgerComponent::TopBun => "(~~~~~~~~~)",
-            BurgerComponent::Lettuce => r"\/\/\/\/\/\",
-            BurgerComponent::Cheese => "[=========]",
-            BurgerComponent::Tomato => "(---------)",
-            BurgerComponent::Patty => "|#########|",
-            BurgerComponent::BottomBun => "(_________)",
+            BurgerComponent::TopBun => "  .-~~~~~~~~~-.\n / o   o   o  \\",
+            BurgerComponent::Lettuce => r"|\/\/\/\/\/\/\|",
+            BurgerComponent::Cheese => "|=============|",
+            BurgerComponent::Tomato => "(-------------)",
+            BurgerComponent::Patty => "|#############|",
+            BurgerComponent::BottomBun => r" \___________/",
         }
     }
 }
