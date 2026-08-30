@@ -13,7 +13,7 @@ enum BurgerComponent {
 impl BurgerComponent {
     fn art(&self) -> &'static str {
         match self {
-            BurgerComponent::TopBun => "  .-~~~~~~~~~-.\n / o   o   o  \\",
+            BurgerComponent::TopBun => "  .-~~~~~~~-.\n / o   o   o \\",
             BurgerComponent::Lettuce => r"|\/\/\/\/\/\/\|",
             BurgerComponent::Cheese => "|=============|",
             BurgerComponent::Tomato => "(-------------)",
@@ -73,7 +73,10 @@ pub fn run() {
         .add(BurgerComponent::Lettuce)
         .build();
 
-    println!("Burger built: {:?}", burger.components);
+    println!(
+        "Burger built: {:?}",
+        burger.components.iter().rev().collect::<Vec<_>>()
+    );
     print!("{burger}");
 
     // The product is final:
